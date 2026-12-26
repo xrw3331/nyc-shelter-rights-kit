@@ -24,3 +24,8 @@ Use this kit when assisting any resident, advocate, or whistleblower with Ace's 
 ## v4.0 Additions (Dec. 25, 2026)
 - [In-Shelter Butler Single-Room -> Commercial-Hotel Transfer & Blank Clinician Letter](templates/demands/butler-single-room-hotel-transfer-and-clinician-letter.md): $0-cost DHS-13 template, 4-element medical-detriment formula, ADL-independence line, multi-channel anti-pocket-veto emails, and OTDA no-arbitrary-expiration appeal guide.
 - Live Web App: https://xrw3331.github.io/nyc-shelter-rights-kit/
+
+## v4.1 Additions (Dec. 26, 2026)
+- [Anti-Baiting, Personal Staff/Guard Liability & T-60m Pre-Incident CCTV Hold](templates/demands/anti-baiting-staff-liability-and-60min-cctv-hold.md): Individual NYS DOS GBL Art. 7-A guard licensing revocation, FHA § 3617 / NYCHRL § 8-107(6)–(7) personal retaliation notice, and blank T-60m to T+15m preservation hold under *Barnes v. Felix* (605 U.S. 73 [2025]).
+- [Companion Kit — Institutional Autonomy Shield (Psych PADs, Ambient-AI Audit, K-12 IDEA/SDMA, Wallet Card)](https://xrw3331.github.io/institutional-autonomy-shield/)
+

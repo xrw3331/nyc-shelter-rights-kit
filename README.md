@@ -50,3 +50,9 @@ See `DEPLOY-AND-INDEX.md` for the exact checklist:
 - **Live Web App (GitHub Pages):** https://xrw3331.github.io/nyc-shelter-rights-kit/
 - **New Template:** `templates/demands/butler-single-room-hotel-transfer-and-clinician-letter.md` (included inside `aces-place-full.md`, `nyc-dhs-lgbtqi.md`, and `nyc-dhs-general.md` packs).
 - **Updated Rulebooks (`last_verified: 2026-12-25`):** `Form DSS-8r` gross-vs-net electric utility deduction, 12-mo vs. 14-mo lease trap, `WholeYouNYC` `1115 HRSN` RTT/dual-condition routing, 2027 NY SSI/SSP (`$1,116/mo`) + Jan. 4 HEAP -> `$306/mo` max SNAP, `NY POL § 87(1)(c)` `<2-hr = $0.00` electronic FOIL rule, and Marsha's House + CAMBA Magnolia House public identifiers.
+
+## v4.1 Update (Dec. 26, 2026) — Anti-Baiting, Personal Staff/Guard Liability & `T-60m` CCTV Hold
+- **New Template:** `templates/demands/anti-baiting-staff-liability-and-60min-cctv-hold.md` (included in `aces-place-full.md`, `nyc-dhs-lgbtqi.md`, and `nyc-dhs-general.md`).
+- **Covers:** Provocation-to-transfer defense (`18 NYCRR § 491.12`), individual NYS DOS security-guard card revocation (`NY GBL Art. 7-A, §§ 89-g, 89-l`), non-indemnified individual retaliation exposure (`42 U.S.C. § 3617`, `NYC Admin. Code § 8-107(6)–(7)`), and the blank `T-60m` to `T+15m` pre-incident CCTV/food/pass preservation hold under *Barnes v. Felix*, `605 U.S. 73 (2025)`, `FRCP 37(e)`, and `CPLR § 3126`.
+- **Companion Repo (Psych / K-12 / Payday Extortion / Ambient-AI-Scribe Shield):** https://xrw3331.github.io/institutional-autonomy-shield/
+
