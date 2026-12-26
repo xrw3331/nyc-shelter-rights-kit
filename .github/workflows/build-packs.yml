@@ -1,0 +1,31 @@
+name: Build Free-AI Packs & Precomputed DB
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "rules/**"
+      - "prompts/**"
+      - "templates/**"
+      - "scripts/build_packs.py"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compile packs, DB, llms-full.txt, sitemap, and index.html
+        run: python3 scripts/build_packs.py
+      - name: Verify generated artifacts
+        run: |
+          test -s packs/aces-place-full.md
+          test -s packs/nyc-dhs-lgbtqi.md
+          test -s packs/nyc-dhs-general.md
+          test -s packs/nyc-shelter-fraud.md
+          test -s database/nyc-shelter-benefits-db.json
+          test -s llms-full.txt
+          test -s sitemap.xml

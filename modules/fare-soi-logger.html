@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FARE Act &amp; Source-of-Income Evidence Logger — Kit v3.0</title>
+  <link rel="stylesheet" href="../assets/tools.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar no-print">
+    <a class="back-link" href="../index.html">&larr; Back to NYC Shelter Rights Kit</a>
+    <span class="badge airgap">Air-Gapped &middot; Local SHA-256</span>
+  </div>
+  <h1>FARE Act (Local Law 119) &amp; Source-of-Income Evidence Logger</h1>
+  <p class="sub">Create tamper-evident local JSON/TXT evidence logs hashed with your browser's Web Crypto API. Cites <strong>NYC Admin. Code §§ 20-699.21–20-699.23</strong> (upheld in <em>REBNY v. City of New York</em>, No. 25-1506, 2d Cir. July 13, 2026), <strong>NYCHRL § 8-107(5)</strong>, and <strong>N.Y. Exec. Law § 296(5)</strong>.</p>
+
+  <div class="card">
+    <h2>1. Violation Categories</h2>
+    <div class="grid-2">
+      <label class="check-row"><input type="checkbox" class="vtype" value="FARE_BROKER_FEE" checked /> Unlawful tenant broker fee demand (FARE Act § 20-699.21)</label>
+      <label class="check-row"><input type="checkbox" class="vtype" value="FARE_MISSING_DISCLOSURE" /> Missing itemized fee disclosure (§ 20-699.21(d))</label>
+      <label class="check-row"><input type="checkbox" class="vtype" value="SOI_DIRECT_REFUSAL" /> Voucher / Source-of-Income refusal (NYCHRL § 8-107(5))</label>
+      <label class="check-row"><input type="checkbox" class="vtype" value="SOI_CREDIT_INCOME_PROXY" /> Credit score / 40x income proxy applied to voucher rent</label>
+      <label class="check-row"><input type="checkbox" class="vtype" value="SOI_PAPERWORK_OBSTRUCTION" /> Refusal/delay in signing HRA/CityFHEPS paperwork</label>
+    </div>
+
+    <h2 style="margin-top:16px;">2. Incident &amp; Counterparty Details</h2>
+    <div class="grid-2">
+      <div><label for="incDt">Date &amp; Time (Local)</label><input id="incDt" type="datetime-local" /></div>
+      <div><label for="channel">Channel</label>
+        <select id="channel"><option>Listing</option><option>Email</option><option>SMS</option><option>Phone</option><option>In-Person</option><option>Portal</option></select>
+      </div>
+      <div><label for="propAddr">Property Address &amp; Unit</label><input id="propAddr" type="text" placeholder="Street, Apt, Borough, ZIP" /></div>
+      <div><label for="listUrl">Listing URL (if any)</label><input id="listUrl" type="url" placeholder="https://..." /></div>
+      <div><label for="agentName">Agent / Owner Name</label><input id="agentName" type="text" /></div>
+      <div><label for="brokerage">Brokerage / Management LLC</label><input id="brokerage" type="text" /></div>
+      <div><label for="dosLic">NYS DOS License # (if known)</label><input id="dosLic" type="text" /></div>
+      <div><label for="voucher">Voucher Program</label>
+        <select id="voucher"><option>CityFHEPS</option><option>Section 8</option><option>FHEPS</option><option>HASA</option><option>None</option></select>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <label for="quote">Verbatim Quote, Fee Demand, or Refusal Statement</label>
+      <textarea id="quote" placeholder="Paste the exact text, email, or statement..."></textarea>
+    </div>
+    <div style="margin-top:12px;">
+      <label for="files">Hash Local Evidence Files (Screenshots / PDFs — hashed locally, never uploaded)</label>
+      <input id="files" type="file" multiple />
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-primary" id="buildBtn">Generate SHA-256 Record</button>
+      <button type="button" class="btn-sec" id="dlJsonBtn">Download .json</button>
+      <button type="button" class="btn-danger" id="wipeBtn">Wipe All Session Data</button>
+    </div>
+    <p class="status-msg" id="statusMsg"></p>
+    <textarea id="outBox" class="output-box" readonly placeholder="Hashed JSON evidence record will appear here..."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>3. Verified 2026 Enforcement &amp; Reporting Portals</h2>
+    <p class="muted">
+      <a href="https://www.nyc.gov/site/dca/consumers/file-complaint.page" target="_blank" rel="noopener noreferrer">NYC DCWP (FARE Act Complaints)</a> &middot;
+      <a href="https://www.nyc.gov/site/cchr/about/report-discrimination.page" target="_blank" rel="noopener noreferrer">NYC CCHR (SOI — 1-yr admin / 3-yr court)</a> &middot;
+      <a href="https://ag.ny.gov/source-income-discrimination-form" target="_blank" rel="noopener noreferrer">NYS OAG SOI Form</a> &middot;
+      <a href="https://www.dhr.ny.gov/" target="_blank" rel="noopener noreferrer">NYS DHR</a> &middot;
+      <a href="https://fairhousingjustice.org/" target="_blank" rel="noopener noreferrer">Fair Housing Justice Center (FHJC)</a>
+    </p>
+  </div>
+  <div class="footer-legal no-print">
+  <strong>Informational Template Notice (N.Y. Judiciary Law § 478):</strong> This offline civic-tech tool provides general public legal information, public-data lookups, and self-service templates only. It does not provide legal advice, evaluate legal claims, or create an attorney-client relationship. Consult a licensed New York attorney or legal-aid organization for advice on your specific situation. Zero telemetry; no personal data leaves your device.
+</div>
+</div>
+<script type="module">
+import { sha256Hex, downloadBlob, wipeSessionAndReload } from '../assets/crypto-export.js';
+
+let lastJson = '';
+
+async function buildRecord() {
+  const status = document.getElementById('statusMsg');
+  status.textContent = 'Hashing files and canonical JSON locally...';
+  const vtypes = Array.from(document.querySelectorAll('.vtype:checked')).map(el => el.value);
+  const fileInput = document.getElementById('files');
+  const manifest = [];
+  for (const f of fileInput.files) {
+    const buf = await f.arrayBuffer();
+    manifest.push({ filename: f.name, byte_size: f.size, sha256_hex: await sha256Hex(buf) });
+  }
+
+  const base = {
+    schema_version: '3.0',
+    record_id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+    created_utc: new Date().toISOString(),
+    statutory_basis: [
+      'NYC Admin. Code §§ 20-699.21–20-699.23 (FARE Act, upheld 2d Cir. July 13, 2026)',
+      'NYC Admin. Code § 8-107(5) (NYCHRL Source of Income)',
+      'N.Y. Exec. Law § 296(5) (NYSHRL Source of Income)'
+    ],
+    violation_types: vtypes,
+    incident: {
+      date_time_local: document.getElementById('incDt').value,
+      channel: document.getElementById('channel').value,
+      property_address: document.getElementById('propAddr').value.trim(),
+      listing_url: document.getElementById('listUrl').value.trim()
+    },
+    counterparty: {
+      agent_or_owner_name: document.getElementById('agentName').value.trim(),
+      brokerage_or_llc: document.getElementById('brokerage').value.trim(),
+      nys_dos_license_no: document.getElementById('dosLic').value.trim()
+    },
+    voucher_program: document.getElementById('voucher').value,
+    verbatim_quote_or_fee_demand: document.getElementById('quote').value.trim(),
+    attachments_manifest: manifest
+  };
+
+  const recordHash = await sha256Hex(JSON.stringify(base));
+  const full = { ...base, record_sha256_hex: recordHash };
+  lastJson = JSON.stringify(full, null, 2);
+  document.getElementById('outBox').value = lastJson;
+  status.textContent = 'Generated locally. Record SHA-256: ' + recordHash.slice(0, 16) + '...';
+}
+
+document.getElementById('buildBtn').addEventListener('click', buildRecord);
+document.getElementById('dlJsonBtn').addEventListener('click', () => {
+  if (!lastJson) return;
+  downloadBlob('nyc-fare-soi-evidence-' + new Date().toISOString().slice(0, 10) + '.json', lastJson, 'application/json');
+});
+document.getElementById('wipeBtn').addEventListener('click', wipeSessionAndReload);
+</script>
+</body>
+</html>

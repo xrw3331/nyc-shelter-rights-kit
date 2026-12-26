@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 CityFHEPS Rent &amp; Utility Calculator — NYC Shelter Rights Kit v3.0</title>
+  <link rel="stylesheet" href="../assets/tools.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar no-print">
+    <a class="back-link" href="../index.html">&larr; Back to NYC Shelter Rights Kit</a>
+    <span class="badge airgap">Air-Gapped &middot; Zero Network</span>
+  </div>
+  <h1>2026 CityFHEPS Rent &amp; Utility Allowance Calculator</h1>
+  <p class="sub">Based on NYC HRA/DSS Form <a href="https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-8r-(E).pdf" target="_blank" rel="noopener noreferrer">DSS-8r (E) (rev. 10/14/2026)</a> for five-borough moves starting April 1, 2026 or later (68 RCNY § 10-06(b)).</p>
+
+  <div class="card">
+    <h2>1. Unit &amp; Income Inputs</h2>
+    <div class="grid-3">
+      <div>
+        <label for="unitType">Unit Type</label>
+        <select id="unitType">
+          <option value="studio" selected>Studio / 0BR ($2,604 max)</option>
+          <option value="1br">1 Bedroom ($2,734 max)</option>
+          <option value="2br">2 Bedroom ($2,997 max)</option>
+          <option value="3br">3 Bedroom ($3,753 max)</option>
+          <option value="sro">SRO ($1,953 max)</option>
+          <option value="room">Rented Room ($1,100 flat)</option>
+        </select>
+      </div>
+      <div>
+        <label for="askingRent">Asking Monthly Rent ($)</label>
+        <input id="askingRent" type="number" min="0" step="1" value="2450" />
+      </div>
+      <div>
+        <label for="grossIncome">Monthly Gross Income ($)</label>
+        <input id="grossIncome" type="number" min="0" step="1" value="1081" />
+      </div>
+    </div>
+    <div id="utilWrap" style="margin-top:14px;">
+      <label>Tenant-Paid Utilities (Check any NOT included in lease)</label>
+      <div class="grid-2">
+        <div>
+          <label class="check-row"><input type="checkbox" id="uElecNoStove" /> Electric (no electric stove)</label>
+          <label class="check-row"><input type="checkbox" id="uCookGas" /> Cooking Gas (gas stove)</label>
+          <label class="check-row"><input type="checkbox" id="uElecWithStove" /> Electric w/ Electric Stove (replaces above two)</label>
+        </div>
+        <div>
+          <label class="check-row"><input type="checkbox" id="uGasHeat" /> Gas Heat</label>
+          <label class="check-row"><input type="checkbox" id="uGasHW" /> Gas Hot Water</label>
+          <label class="check-row"><input type="checkbox" id="uElecHeat" /> Electric Heat</label>
+          <label class="check-row"><input type="checkbox" id="uElecHW" /> Electric Hot Water</label>
+          <label class="check-row"><input type="checkbox" id="uOilHeat" /> Oil Heat</label>
+          <label class="check-row"><input type="checkbox" id="uOilHW" /> Oil Hot Water</label>
+          <label class="check-row"><input type="checkbox" id="uHeatPump" /> Heat Pump</label>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row no-print">
+      <button type="button" class="btn-danger" id="wipeBtn">Wipe Session</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Calculated 2026 CityFHEPS Breakdown</h2>
+    <div class="grid-3">
+      <div class="kpi"><div class="label">2026 Payment Standard</div><div class="val" id="kStd">$2,604</div></div>
+      <div class="kpi"><div class="label">Utility Deduction</div><div class="val warn" id="kUtil">$0</div></div>
+      <div class="kpi"><div class="label">Max Approvable Rent</div><div class="val" id="kMax">$2,604</div></div>
+      <div class="kpi"><div class="label">Est. Tenant Share (30%)</div><div class="val" id="kTenant">$324</div></div>
+      <div class="kpi"><div class="label">Est. CityFHEPS Payment</div><div class="val good" id="kCity">$2,126</div></div>
+      <div class="kpi"><div class="label">Eligibility Check</div><div class="val good" id="kStatus">PASS</div></div>
+    </div>
+    <p class="muted" id="kNote" style="margin-top:12px;"></p>
+  </div>
+
+  <div class="card notice">
+    <h2>3. 2026 Supplements &amp; Policy Status</h2>
+    <p><span class="badge danger">EXPIRED 2024-06-30</span> <strong>Landlord Signing Bonus:</strong> The 2-month zip-code cash signing bonus expired June 30, 2024. Do not cite outdated 2023–2024 flyers.</p>
+    <p><span class="badge warn">RULEMAKING PENDING</span> <strong>Unit Hold Incentive (HRA-145):</strong> Up to 1 month's rent where approved by HRA; subject to HRA's proposed discontinuance rule (<a href="https://rules.cityofnewyork.us/rule/hra-cityfheps-unit-hold-incentive-payment-discontinuance-rule/" target="_blank" rel="noopener noreferrer">NYC Rules</a>).</p>
+    <p><span class="badge airgap">ACTIVE</span> <strong>Security Voucher (W-147N):</strong> Up to 1 month's rent (replaces cash security deposit) &middot; <strong>Special Supplemental Fund:</strong> Up to $3,000 per tenancy by claim &middot; <strong>Up-Front Rent:</strong> First month in full + next 3 months of supplement up front.</p>
+  </div>
+  <div class="footer-legal no-print">
+  <strong>Informational Template Notice (N.Y. Judiciary Law § 478):</strong> This offline civic-tech tool provides general public legal information, public-data lookups, and self-service templates only. It does not provide legal advice, evaluate legal claims, or create an attorney-client relationship. Consult a licensed New York attorney or legal-aid organization for advice on your specific situation. Zero telemetry; no personal data leaves your device.
+</div>
+</div>
+<script>
+const DATA = {"source": "NYC HRA/DSS Form DSS-8r (E) rev. 10/14/2026", "source_url": "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-8r-(E).pdf", "effective_date": "2026-04-01", "jurisdiction": "Five NYC Boroughs (Statewide moves use HRA county schedule)", "payment_standards": {"room": {"label": "Rented Room (1-2 adults)", "max_rent": 1100, "utilities_must_be_included": true}, "sro": {"label": "SRO (1 person)", "max_rent": 1953, "utilities_must_be_included": false}, "studio": {"label": "Studio / 0BR (1 person)", "max_rent": 2604, "utilities_must_be_included": false}, "1br": {"label": "1 Bedroom (1-2 people)", "max_rent": 2734, "utilities_must_be_included": false}, "2br": {"label": "2 Bedroom (3-4 people)", "max_rent": 2997, "utilities_must_be_included": false}, "3br": {"label": "3 Bedroom", "max_rent": 3753, "utilities_must_be_included": false}}, "utility_deductions": {"cooking_gas": {"studio": 29, "1br": 33, "2br": 39, "3br": 45, "sro": 29}, "electric_no_stove": {"studio": 96, "1br": 108, "2br": 142, "3br": 176, "sro": 96}, "electric_with_stove": {"studio": 111, "1br": 126, "2br": 167, "3br": 209, "sro": 111}, "gas_heat": {"studio": 73, "1br": 86, "2br": 100, "3br": 110, "sro": 73}, "gas_hw": {"studio": 22, "1br": 26, "2br": 38, "3br": 49, "sro": 22}, "oil_heat": {"studio": 91, "1br": 107, "2br": 122, "3br": 138, "sro": 91}, "oil_hw": {"studio": 28, "1br": 32, "2br": 47, "3br": 61, "sro": 28}, "elec_heat": {"studio": 52, "1br": 62, "2br": 82, "3br": 103, "sro": 52}, "elec_hw": {"studio": 37, "1br": 44, "2br": 56, "3br": 68, "sro": 37}, "heat_pump": {"studio": 31, "1br": 37, "2br": 40, "3br": 47, "sro": 31}}, "supplements": {"security_voucher": "Up to 1 month rent (Form W-147N; replaces cash deposit)", "unit_hold_incentive": "Up to 1 month rent (Form HRA-145; subject to HRA approval / pending discontinuance rulemaking)", "special_supplemental_fund": "Up to $3,000 per tenancy by claim for qualifying repairs or unpaid rent", "hra_broker_fee": "Up to 15% of annual rent on HRA forms where applicable (note: FARE Act bans tenant-paid landlord broker fees)", "landlord_signing_bonus": {"status": "EXPIRED", "expired_date": "2024-06-30"}}};
+const fmt = n => '$' + Math.round(n).toLocaleString('en-US');
+
+function calc() {
+  const unit = document.getElementById('unitType').value;
+  const asking = Math.max(0, Number(document.getElementById('askingRent').value) || 0);
+  const income = Math.max(0, Number(document.getElementById('grossIncome').value) || 0);
+  const std = DATA.payment_standards[unit].max_rent;
+  const utilWrap = document.getElementById('utilWrap');
+  let ded = 0;
+
+  if (unit === 'room') {
+    utilWrap.style.opacity = '0.45';
+  } else {
+    utilWrap.style.opacity = '1';
+    const u = DATA.utility_deductions;
+    if (document.getElementById('uElecWithStove').checked) {
+      ded += u.electric_with_stove[unit];
+    } else {
+      if (document.getElementById('uElecNoStove').checked) ded += u.electric_no_stove[unit];
+      if (document.getElementById('uCookGas').checked) ded += u.cooking_gas[unit];
+    }
+    if (document.getElementById('uGasHeat').checked) ded += u.gas_heat[unit];
+    if (document.getElementById('uGasHW').checked) ded += u.gas_hw[unit];
+    if (document.getElementById('uElecHeat').checked) ded += u.elec_heat[unit];
+    if (document.getElementById('uElecHW').checked) ded += u.elec_hw[unit];
+    if (document.getElementById('uOilHeat').checked) ded += u.oil_heat[unit];
+    if (document.getElementById('uOilHW').checked) ded += u.oil_hw[unit];
+    if (document.getElementById('uHeatPump').checked) ded += u.heat_pump[unit];
+  }
+
+  const maxRent = Math.max(0, std - ded);
+  const tenantShare = unit === 'room' ? 50 : Math.round(income * 0.30);
+  const approvable = Math.min(asking, maxRent);
+  const cityPays = Math.max(0, approvable - tenantShare);
+  const overBy = asking - maxRent;
+
+  document.getElementById('kStd').textContent = fmt(std);
+  document.getElementById('kUtil').textContent = '-' + fmt(ded);
+  document.getElementById('kMax').textContent = fmt(maxRent);
+  document.getElementById('kTenant').textContent = fmt(tenantShare);
+  document.getElementById('kCity').textContent = fmt(cityPays);
+
+  const st = document.getElementById('kStatus');
+  const note = document.getElementById('kNote');
+  if (overBy <= 0) {
+    st.textContent = 'PASS';
+    st.className = 'val good';
+    note.textContent = unit === 'room'
+      ? 'Rented room must include heat, hot water, electric, and cooking gas (if gas stove). Cash Assistance households pay the greater of $50 or their shelter allowance.'
+      : 'Asking rent is within the 2026 max approvable rent by ' + fmt(-overBy) + '. Under NYC FARE Act (Local Law 119), landlord-hired brokers cannot charge tenants a broker fee.';
+  } else {
+    st.textContent = 'OVER BY ' + fmt(overBy);
+    st.className = 'val bad';
+    note.textContent = 'Asking rent exceeds the 2026 max approvable rent after utility deductions by ' + fmt(overBy) + '. Negotiate rent down or request landlord-included utilities.';
+  }
+}
+
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('change', calc));
+document.querySelectorAll('input[type="number"]').forEach(el => el.addEventListener('input', calc));
+document.getElementById('wipeBtn').addEventListener('click', () => {
+  try { sessionStorage.clear(); } catch (_) {}
+  window.location.reload();
+});
+calc();
+</script>
+</body>
+</html>

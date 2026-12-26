@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://data.cityofnewyork.us https://geosearch.planninglabs.nyc; form-action 'none'; base-uri 'none';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NYC Building Hazard Lookup (BBL/HPD/DOB/NYPD) — Kit v3.0</title>
+  <link rel="stylesheet" href="../assets/tools.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar no-print">
+    <a class="back-link" href="../index.html">&larr; Back to NYC Shelter Rights Kit</a>
+    <span class="badge">Public NYC Open Data Only &middot; Zero Telemetry</span>
+  </div>
+  <h1>NYC Building Hazard Lookup (HPD / DOB / 311 / Bedbugs / NYPD)</h1>
+  <p class="sub">Queries NYC Planning GeoSearch v2 and public Socrata NYC Open Data APIs directly from your browser. Uses the active HPD Complaints dataset (<code>ygpa-z7cr</code>).</p>
+
+  <div class="card">
+    <label for="addrInput">NYC Street Address (include borough or ZIP for accuracy)</label>
+    <div class="grid-2">
+      <input id="addrInput" type="text" placeholder="e.g., 97-30 64th Ave, Queens, NY" />
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="btn-primary" id="runBtn">Run Live Audit</button>
+        <button type="button" class="btn-danger" id="wipeBtn">Wipe Session</button>
+      </div>
+    </div>
+    <p class="status-msg" id="statusMsg"></p>
+  </div>
+
+  <div id="resultsWrap" style="display:none;">
+    <div class="card">
+      <h2>Resolved Building Identifiers (Verify Before Interpreting)</h2>
+      <p class="muted" id="resolvedLabel"></p>
+      <div class="grid-3">
+        <div class="kpi"><div class="label">Open HPD Violations</div><div class="val" id="kHpdV">-</div></div>
+        <div class="kpi"><div class="label">Open Class C (Hazardous)</div><div class="val" id="kHpdC">-</div></div>
+        <div class="kpi"><div class="label">HPD Complaints (ygpa-z7cr)</div><div class="val" id="kHpdComp">-</div></div>
+        <div class="kpi"><div class="label">DOB Complaints (eabe-havv)</div><div class="val" id="kDob">-</div></div>
+        <div class="kpi"><div class="label">311 Requests (24 mo, BBL)</div><div class="val" id="k311">-</div></div>
+        <div class="kpi"><div class="label">NYPD YTD Felonies (250m)</div><div class="val" id="kNypd">-</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Open HPD Violations &amp; Bedbug Filings</h2>
+      <div id="detailTables"></div>
+    </div>
+  </div>
+
+  <div class="card notice">
+    <h2>Data Caveats</h2>
+    <p class="muted">GeoSearch v2 can return fallback matches—always confirm the resolved street label, BBL, and BIN above. DOB dataset <code>eabe-havv</code> omits complaints closed with code <code>XX</code>. 311 dataset <code>erm2-nwe9</code> aggregates at the 10-digit tax-lot (BBL) level. NYPD dataset <code>5uac-w243</code> refreshes quarterly.</p>
+  </div>
+  <div class="footer-legal no-print">
+  <strong>Informational Template Notice (N.Y. Judiciary Law § 478):</strong> This offline civic-tech tool provides general public legal information, public-data lookups, and self-service templates only. It does not provide legal advice, evaluate legal claims, or create an attorney-client relationship. Consult a licensed New York attorney or legal-aid organization for advice on your specific situation. Zero telemetry; no personal data leaves your device.
+</div>
+</div>
+<script>
+const SOCRATA = 'https://data.cityofnewyork.us/resource';
+
+async function fetchJSON(url, timeoutMs = 12000) {
+  const res = await fetch(url, {
+    headers: { Accept: 'application/json' },
+    referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function runAudit() {
+  const q = document.getElementById('addrInput').value.trim();
+  const status = document.getElementById('statusMsg');
+  if (!q) { status.textContent = 'Enter a NYC street address first.'; return; }
+  if (!navigator.onLine) { status.textContent = 'Offline mode detected: connect to query NYC Open Data.'; return; }
+
+  status.textContent = 'Resolving BBL/BIN via NYC GeoSearch v2...';
+  try {
+    const geo = await fetchJSON('https://geosearch.planninglabs.nyc/v2/search?' + new URLSearchParams({ text: q, size: '3' }));
+    const feat = geo.features && geo.features[0];
+    const pad = feat && feat.properties && feat.properties.addendum && feat.properties.addendum.pad;
+    if (!pad || !pad.bbl || !pad.bin) {
+      status.textContent = 'Could not resolve an NYC BBL/BIN for that address. Add borough or ZIP.';
+      return;
+    }
+    const { bbl, bin } = pad;
+    const [lon, lat] = feat.geometry.coordinates;
+    const since = new Date(Date.now() - 730 * 86400000).toISOString().slice(0, 19);
+    status.textContent = 'Querying 6 NYC Open Data datasets in parallel...';
+
+    const urls = {
+      hpdV: `${SOCRATA}/wvxf-dwi5.json?${new URLSearchParams({ $where: `bin='${bin}' AND violationstatus='Open'`, $order: 'inspectiondate DESC', $limit: '500' })}`,
+      hpdComp: `${SOCRATA}/ygpa-z7cr.json?${new URLSearchParams({ $where: `bbl='${bbl}'`, $order: 'received_date DESC', $limit: '200' })}`,
+      dob: `${SOCRATA}/eabe-havv.json?${new URLSearchParams({ $where: `bin='${bin}'`, $order: 'date_entered DESC', $limit: '200' })}`,
+      r311: `${SOCRATA}/erm2-nwe9.json?${new URLSearchParams({ $where: `bbl='${bbl}' AND created_date >= '${since}'`, $order: 'created_date DESC', $limit: '300' })}`,
+      bedbugs: `${SOCRATA}/wz6d-d3jb.json?${new URLSearchParams({ $where: `bin='${bin}'`, $order: 'filing_date DESC', $limit: '10' })}`,
+      nypd: `${SOCRATA}/5uac-w243.json?${new URLSearchParams({ $where: `within_circle(lat_lon, ${lat}, ${lon}, 250) AND law_cat_cd='FELONY'`, $limit: '200' })}`
+    };
+
+    const entries = await Promise.all(Object.entries(urls).map(async ([k, u]) => {
+      try { return [k, { ok: true, data: await fetchJSON(u) }]; }
+      catch (e) { return [k, { ok: false, error: e.message }]; }
+    }));
+    const R = Object.fromEntries(entries);
+
+    document.getElementById('resultsWrap').style.display = 'block';
+    document.getElementById('resolvedLabel').textContent =
+      `Resolved: ${feat.properties.label} | BBL: ${bbl} | BIN: ${bin} | Coords: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+
+    const hpdV = R.hpdV.ok ? R.hpdV.data : [];
+    const classC = hpdV.filter(v => v.class === 'C').length;
+    document.getElementById('kHpdV').textContent = R.hpdV.ok ? hpdV.length : 'ERR';
+    const kC = document.getElementById('kHpdC');
+    kC.textContent = R.hpdV.ok ? classC : 'ERR';
+    kC.className = 'val ' + (classC === 0 ? 'good' : 'bad');
+    document.getElementById('kHpdComp').textContent = R.hpdComp.ok ? R.hpdComp.data.length : 'ERR';
+    document.getElementById('kDob').textContent = R.dob.ok ? R.dob.data.length : 'ERR';
+    document.getElementById('k311').textContent = R.r311.ok ? R.r311.data.length : 'ERR';
+    document.getElementById('kNypd').textContent = R.nypd.ok ? R.nypd.data.length : 'ERR';
+
+    let html = '<h3>Latest Open HPD Violations (up to 15)</h3>';
+    if (!hpdV.length) {
+      html += '<p class="muted">0 open HPD violations returned.</p>';
+    } else {
+      html += '<table><thead><tr><th>Class</th><th>Date</th><th>Description</th></tr></thead><tbody>';
+      hpdV.slice(0, 15).forEach(v => {
+        html += `<tr><td><strong>${esc(v.class)}</strong></td><td>${esc((v.inspectiondate || '').slice(0, 10))}</td><td>${esc(v.novdescription)}</td></tr>`;
+      });
+      html += '</tbody></table>';
+    }
+
+    const bb = R.bedbugs.ok ? R.bedbugs.data : [];
+    html += '<h3 style="margin-top:16px;">Bedbug Annual Filings (wz6d-d3jb)</h3>';
+    if (!bb.length) {
+      html += '<p class="muted">No bedbug filings returned for this BIN.</p>';
+    } else {
+      html += '<table><thead><tr><th>Filing Date</th><th>Infested</th><th>Eradicated</th><th>Re-Infested</th></tr></thead><tbody>';
+      bb.slice(0, 5).forEach(b => {
+        html += `<tr><td>${esc((b.filing_date || '').slice(0, 10))}</td><td>${esc(b.infested_dwelling_unit_count)}</td><td>${esc(b.eradicated_unit_count)}</td><td>${esc(b.re_infested_dwelling_unit_count)}</td></tr>`;
+      });
+      html += '</tbody></table>';
+    }
+    document.getElementById('detailTables').innerHTML = html;
+    status.textContent = 'Audit complete.';
+  } catch (err) {
+    status.textContent = 'Lookup failed: ' + err.message;
+  }
+}
+
+document.getElementById('runBtn').addEventListener('click', runAudit);
+document.getElementById('addrInput').addEventListener('keydown', e => { if (e.key === 'Enter') runAudit(); });
+document.getElementById('wipeBtn').addEventListener('click', () => { try { sessionStorage.clear(); } catch (_) {} window.location.reload(); });
+</script>
+</body>
+</html>

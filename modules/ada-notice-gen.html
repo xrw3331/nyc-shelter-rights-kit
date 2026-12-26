@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Written-Only ADA / NYCHRL Accommodation Notice Generator — Kit v3.0</title>
+  <link rel="stylesheet" href="../assets/tools.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar no-print">
+    <a class="back-link" href="../index.html">&larr; Back to NYC Shelter Rights Kit</a>
+    <span class="badge airgap">Air-Gapped &middot; Zero Network</span>
+  </div>
+  <h1>ADA Title II / NYCHRL Written-Only Accommodation Notice Generator</h1>
+  <p class="sub">Generates a formal written-only effective-communication accommodation request citing <strong>42 U.S.C. § 12132</strong>, <strong>28 C.F.R. § 35.160</strong>, <strong>Section 504 (29 U.S.C. § 794)</strong>, and <strong>NYCHRL § 8-107(15)</strong>.</p>
+
+  <div class="card notice no-print">
+    <strong>Privacy &amp; Diagnosis Minimization Reminder:</strong> Under ADA and NYCHRL guidance, you generally do <em>not</em> need to disclose a specific medical diagnosis to request written-only communication—only your functional need for written/email communication instead of voice phone calls.
+  </div>
+
+  <div class="card no-print">
+    <div class="grid-2">
+      <div>
+        <label for="recType">Recipient Type</label>
+        <select id="recType">
+          <option value="agency">NYC Public Agency / DHS / HRA / Contracted Shelter</option>
+          <option value="landlord">Private Landlord / Managing Agent / Broker</option>
+        </select>
+      </div>
+      <div><label for="recName">Recipient Name / Office</label><input id="recName" type="text" placeholder="e.g., Office of Reasonable Accommodations / Managing Agent" /></div>
+      <div><label for="reqName">Your Name</label><input id="reqName" type="text" placeholder="Your full name" /></div>
+      <div><label for="caseId">Case / Application / Building ID (Optional)</label><input id="caseId" type="text" placeholder="Optional" /></div>
+      <div><label for="prefEmail">Preferred Written Contact (Email / Address)</label><input id="prefEmail" type="text" placeholder="you@example.com" /></div>
+      <div><label for="respDays">Requested Written Confirmation Window</label><input id="respDays" type="text" value="5 business days" /></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-primary" id="genBtn">Generate Notice</button>
+      <button type="button" class="btn-sec" id="copyBtn">Copy Plain Text</button>
+      <button type="button" class="btn-sec" id="dlBtn">Download .txt</button>
+      <button type="button" class="btn-sec" id="printBtn">Print / Save PDF</button>
+      <button type="button" class="btn-danger" id="wipeBtn">Wipe Session</button>
+    </div>
+    <p class="status-msg" id="statusMsg"></p>
+  </div>
+
+  <div class="card">
+    <textarea id="outBox" class="output-box" readonly></textarea>
+  </div>
+  <div class="footer-legal no-print">
+  <strong>Informational Template Notice (N.Y. Judiciary Law § 478):</strong> This offline civic-tech tool provides general public legal information, public-data lookups, and self-service templates only. It does not provide legal advice, evaluate legal claims, or create an attorney-client relationship. Consult a licensed New York attorney or legal-aid organization for advice on your specific situation. Zero telemetry; no personal data leaves your device.
+</div>
+</div>
+<script type="module">
+import { downloadBlob, wipeSessionAndReload } from '../assets/crypto-export.js';
+
+function render() {
+  const type = document.getElementById('recType').value;
+  const rec = document.getElementById('recName').value.trim() || '[Recipient Name / Office]';
+  const me = document.getElementById('reqName').value.trim() || '[Your Name]';
+  const cid = document.getElementById('caseId').value.trim();
+  const contact = document.getElementById('prefEmail').value.trim() || '[Your Email / Mailing Address]';
+  const days = document.getElementById('respDays').value.trim() || '5 business days';
+  const today = new Date().toISOString().slice(0, 10);
+
+  const cites = type === 'agency'
+    ? 'Title II of the Americans with Disabilities Act (42 U.S.C. § 12132; 28 C.F.R. §§ 35.130(b)(7), 35.160), Section 504 of the Rehabilitation Act of 1973 (29 U.S.C. § 794), and the New York City Human Rights Law (NYC Admin. Code § 8-107(15))'
+    : 'the Fair Housing Act (42 U.S.C. § 3604(f)(3)(B)), the New York City Human Rights Law (NYC Admin. Code § 8-107(15)), and the New York State Human Rights Law (N.Y. Exec. Law § 296(18))';
+
+  const body = `Date: ${today}
+To: ${rec}
+From: ${me}${cid ? '\nReference / Case ID: ' + cid : ''}
+Subject: Formal Request for Written-Only Disability Communication Accommodation
+
+Dear ${rec},
+
+I am writing to formally request a reasonable accommodation for my disability under ${cites}.
+
+Requested Accommodation:
+Due to disability-related communication barriers, I require strictly written-only communication (via email or written letter at ${contact}) for all scheduling, intake, notices, inquiries, and determinations. I cannot participate in unscheduled or voice-only telephone calls.
+
+Under federal and New York City law, covered entities must provide effective communication, give primary consideration to the requester's preferred auxiliary aid or written method, and engage in good-faith cooperative dialogue without imposing additional fees or requiring unnecessary medical diagnosis disclosure.
+
+Please confirm receipt of this accommodation request in writing within ${days} and update my file so that all staff and representatives communicate exclusively in writing at ${contact}.
+
+Sincerely,
+${me}
+${contact}
+
+---
+Informational Template Notice (N.Y. Judiciary Law § 478): Self-service informational template only; not legal advice.`;
+
+  document.getElementById('outBox').value = body;
+}
+
+document.getElementById('genBtn').addEventListener('click', render);
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', render));
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(document.getElementById('outBox').value);
+  document.getElementById('statusMsg').textContent = 'Copied plain text to clipboard.';
+});
+document.getElementById('dlBtn').addEventListener('click', () => {
+  downloadBlob('written-only-ada-notice-' + new Date().toISOString().slice(0, 10) + '.txt', document.getElementById('outBox').value);
+});
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+document.getElementById('wipeBtn').addEventListener('click', wipeSessionAndReload);
+render();
+</script>
+</body>
+</html>

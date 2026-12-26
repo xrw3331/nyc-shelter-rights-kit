@@ -1,0 +1,48 @@
+id: nyc-dhs-lgbtqi
+title: NYC LGBTQI+ & TGNC DHS Shelter Rights Overlay
+extends: nyc-dhs-base
+last_verified: "2026-12-25"
+review_by: "2027-06-25"
+
+binding_authorities:
+  - name: "Lopez v. NYC DHS Settlement (2021)"
+    summary: "Landmark settlement requiring DHS to create designated TGNC units (in 5 shelters across Manhattan, Brooklyn, Queens, and the Bronx) and dedicated TGNC shelter beds, enforce self-determined name/pronouns/gender, protect confidentiality, accommodate disabilities, and prohibit retaliation."
+    source: "https://ccrjustice.org/know-your-rights-tgnc-people-nyc-shelter-system-lopez-v-nyc-dhs-settlement"
+  - name: "DHS Policy on Serving Transgender, Non-Binary, and Intersex Clients & DHS-PB-2023-010"
+    summary: "Prohibits discrimination based on gender identity or expression; guarantees self-identification in CARES without proof, access to gender-affirming facilities/amenities upon request, and TGNC placement options directly from intake."
+    source: "https://www.nyc.gov/assets/dhs/downloads/pdf/dhs_policy_on_serving_transgender_non_binary_and_intersex_clients.pdf"
+  - name: "Room To Be Me (Bronx Defenders / Harvard Law LGBTQ+ Advocacy Clinic / CUP)"
+    summary: "Plain-language TGNC guide covering intake, gender-affirming placement, safety transfers, and grievances."
+    source: "https://www.nyc.gov/assets/doc/downloads/pdf/RTBM-Digital-Final.pdf"
+
+tgnc_non_negotiable_rights:
+  - "Self-Identification Without Proof: Staff MUST record your self-reported name, pronouns, and gender marker (Female, Male, Trans, X, or blank) in CARES regardless of ID/birth certificate. Asking for proof of gender, physical characteristics, or deadname questions is harassment."
+  - "No Non-Consensual Labeling: Staff must not assign 'Transgender', 'Non-binary/X', or 'Intersex' markers without your consent."
+  - "Strict Confidentiality: Legal name (deadname), sex assigned at birth, TGNC status, medical history, and disability accommodation needs must remain strictly confidential to DHS staff."
+  - "Placement Choice & Intake: TGNC clients may opt directly into a TGNC bed/shelter (Ace's Place, Marsha's House, or a designated TGNC unit) OR a men's/women's shelter matching their gender identity—and complete assessment there instead of an assessment shelter. Staff must NOT force or assume Marsha's House."
+  - "Safe Havens & Drop-Ins: Clients choose the gender section/site that best aligns with their gender identity and may switch sections at any time."
+  - "Gender-Affirming Amenities Without Red Tape: Access to gender-affirming facilities and amenities is required by law upon request—clients are NOT required to file a formal 'reasonable accommodation' to get them. If a request cannot be granted, staff must document it in CARES/StreetSmart and the case record."
+  - "Sleeping Arrangements & Safety Transfers: Staff must consider TGNC/intersex safety requests (location, proximity to staff, single-stalled/locking bathrooms where available) and process transfers when placement is unsafe."
+  - "Anti-Retaliation: Staff may NOT retaliate against you for filing a discrimination, harassment, or safety grievance."
+
+specialized_sites:
+  - "Ace's Place: 150-bed city-funded TGNC shelter operated by Destination Tomorrow (opened 2025; placements via DHS)."
+  - "Marsha's House: Shelter for LGBTQI-identified adults (availability/eligibility-based; optional, never mandatory)."
+  - "Designated TGNC Units: Units across 5 DHS shelters in Manhattan, Brooklyn, Queens, and the Bronx with single-stalled/locking bathrooms where possible."
+
+additional_escalation:
+  - name: "DSS Office of LGBTQI Affairs"
+    contact: "Email: lgbtqi@dss.nyc.gov | Phone: 929-221-8553 (for TGNC placements, single-room/small-dorm priority when TGNC beds are full, and settlement compliance)"
+    source: "https://ccrjustice.org/know-your-rights-tgnc-people-nyc-shelter-system-lopez-v-nyc-dhs-settlement"
+  - name: "DHS Office of Legal Affairs & CCR Settlement Survey"
+    contact: "Seek review by DHS Office of Legal Affairs if dissatisfied with an anti-TGNC harassment, discrimination, or retaliation investigation; report patterns to CCR at dhssurvey@ccrjustice.org."
+    source: "https://ccrjustice.org/know-your-rights-tgnc-people-nyc-shelter-system-lopez-v-nyc-dhs-settlement"
+  - name: "NYC Commission on Human Rights (CCHR)"
+    contact: "Call 311 and ask for the NYC Commission on Human Rights (or visit nyc.gov/humanrights) to report gender identity, gender expression, sexual orientation, or disability discrimination in shelters or healthcare."
+    note: "Violation of NYC Human Rights Law (NYCHRL) is independently actionable even if DHS claims internal compliance."
+
+facility_public_foil_identifiers:
+  aces_place: "37-06 36th Street, Long Island City, NY 11101 | BIN 4004568 | DHS Site QH20 | E-PIN 07122P0012040 ($62.71M)"
+  marshas_house_public_foil: "480 East 185th Street, Bronx, NY 10458 | BIN 2088351 | BBL 2030530078 | PIN 07118P8320KXLR001 ($43.03M FY26 renewal)"
+  camba_magnolia_house: "1424 Herkimer Street, Brooklyn, NY 11233 | BIN 3042730 | BBL 3015720018 | 73rd Precinct"
+  dss_lgbtqi_affairs_director: "Brent Whitfield (whitfieldb@dss.nyc.gov) — copy alongside ombudsman@dss.nyc.gov and disabilityaffairs@dss.nyc.gov on TGNBI placement, single-room RA, misgendering, or retaliation notices."

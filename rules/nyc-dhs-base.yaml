@@ -1,0 +1,139 @@
+id: nyc-dhs-base
+title: General NYC DHS & HRA Shelter Baseline
+jurisdiction: New York City, NY
+last_verified: "2026-12-25"
+review_by: "2027-06-25"
+
+intake_centers:
+  single_adults_info: "https://www.nyc.gov/site/dhs/shelter/singleadults/single-adults.page"
+  mens_intake: "30th Street Intake Center, 400-430 East 30th Street, New York, NY 10016"
+  womens_intake: "Franklin Shelter, 1122 Franklin Avenue, Bronx, NY"
+  reentry_note: "Single adults who stayed in a DHS shelter within the past 12 months generally return to that shelter unless requesting a transfer or safety/TGNC placement."
+
+entitlements:
+  - id: cityfheps
+    name: CityFHEPS Housing Voucher
+    key_rules:
+      - "90-day shelter-stay rule was permanently eliminated (effective Nov 16, 2023, 68 RCNY Ch. 10) for both single adults and families in shelter."
+      - "CityFHEPS can now be used for permanent housing statewide across New York State."
+      - "Annual renewal is mailed 5 months before subsidy year end; income or rent changes qualify for a CityFHEPS Modification Request."
+    how_to_act:
+      - "Apply/renew/modify via ACCESS HRA app or website."
+      - "Email renewals or modifications: CityFHEPSRenewals@hra.nyc.gov"
+      - "Mail modifications: Rental Assistance Program Unit, 109 East 16th Street, 1st Floor, Room 102, New York, NY 10003"
+      - "Mail renewals: CityFHEPS, NYC HRA, 109 East 16th Street, 10th Floor, New York, NY 10003"
+      - "DSS OneNumber / Rental Assistance Call Center: 718-557-1399 (Mon-Fri 8 AM - 5 PM)"
+    source: "https://www.nyc.gov/site/hra/help/cityfheps.page"
+
+  - id: fheps
+    name: FHEPS (Families with Children)
+    key_rules:
+      - "Rent supplement for Cash Assistance households with a child under 18 (or 18 in full-time secondary/vocational school) or a pregnant individual, facing eviction, evicted in past 12 months, or displaced by domestic violence/health/safety issues."
+    how_to_act:
+      - "Apply via ACCESS HRA (Cash Assistance + 'help with rent arrears' or 'help with an emergency') or an HRA Benefits Access Center."
+    source: "https://www.nyc.gov/site/hra/help/fheps.page"
+
+  - id: hra_storage
+    name: HRA-Paid Shelter Storage Fees
+    key_rules:
+      - "HRA must pay storage fees for shelter residents eligible for Cash Assistance (CA), Emergency Assistance (EA), or SSI who have no other storage option."
+      - "Covers standard household furniture/reasonable personal belongings (sized by household) plus required facility fees (such as mandatory insurance). Does not cover optional fees or moving transport."
+    how_to_act:
+      - "Apply online via ACCESS HRA with a Storage Inventory Sheet."
+      - "Homebound / phone application Reasonable Accommodation: HRA Office of Constituent Affairs at 212-331-4640."
+    source: "https://legalaidnyc.org/get-help/government-benefits/what-you-need-to-know-about-storage-if-you-live-in-a-shelter/"
+
+  - id: core_public_benefits
+    name: Cash Assistance (CA), SNAP, Medicaid & HEAP
+    key_rules:
+      - "Shelter residents can apply for and maintain CA, SNAP, Medicaid, and HEAP via ACCESS HRA."
+      - "Any denial, reduction, discontinuance, or failure to act can be challenged via NYS OTDA Fair Hearing."
+    how_to_act:
+      - "Apply/upload documents via ACCESS HRA or call DSS OneNumber 718-557-1399."
+
+  - id: fair_hearing
+    name: NYS OTDA Fair Hearing (Appeals)
+    key_rules:
+      - "Right to appeal denials/cuts/delays for SNAP, Medicaid, Cash Assistance, HEAP, and public assistance determinations."
+      - "Strict deadline: request within 60 days of receiving the denial/adverse notice."
+    how_to_act:
+      - "Phone: 800-342-3334 (Mon-Fri 8:30 AM - 5 PM)"
+      - "Fax: 518-473-6735"
+      - "Walk-in: Office of Administrative Hearings, 5 Beaver Street, New York, NY 10004 (Mon-Fri 8:45 AM - 4:30 PM)"
+      - "Mail: NYS OTDA Office of Administrative Hearings, P.O. Box 1930, Albany, NY 12201-1930"
+    source: "https://portal.311.nyc.gov/article/?kanumber=KA-02943"
+
+  - id: shelter_conditions_and_ra
+    name: Clean Conditions, Single Room/Quiet RA, Food RA & Property Claims
+    key_rules:
+      - "Right to a clean, sanitary shelter unit in good repair, free of mice, rats, and bugs."
+      - "Single Room / Quiet Environment RA: Residents with qualifying disabilities (e.g., PTSD, sensory/neurodevelopmental conditions, severe anxiety, sleep apnea/CPAP, immunocompromised/medical needs) can request a single room or quiet placement as a disability Reasonable Accommodation."
+      - "Personal Food & Outside Food RA Trap: DHS splits food RAs into separate requests—store food in room, eat in room, refrigerator in room, microwave in room, and 'Bring in outside food.' Approving a fridge/storage covers ONLY shelter-provided meals unless you separately apply for and get approved to 'Bring in outside food' with medical documentation."
+      - "Provisional RA & 15-Day Appeal: If delay will cause harm, request a Provisional/Temporary RA with a provider letter. If any RA is denied, appeal within 15 calendar days of the determination notice."
+      - "Notice of Claim (90-Day Tort Deadline): Under GML § 50-e and NYC Admin. Code § 7-201, personal injury or lost/damaged property claims against NYC/DHS require filing a Notice of Claim with the NYC Comptroller within 90 days of the incident (online via eClaim)."
+      - "Camera Archives & FOIL: Immediately send a written CCTV Preservation / Litigation Hold letter to the shelter operator AND DHS Records Access Officer (FOIL@DSS.NYC.GOV) so video is not overwritten, paired with a NYC OpenRecords FOIL request."
+    how_to_act:
+      - "NYC Comptroller eClaim (90-day Notice of Claim): https://comptroller.nyc.gov/services/for-the-public/claims/e-filing/"
+      - "DHS FOIL & Video Preservation: FOIL@DSS.NYC.GOV | 150 Greenwich Street, 38th Floor, New York, NY 10007 | NYC OpenRecords"
+    source: "https://legalaidnyc.org/get-help/housing-problems/what-you-need-to-know-about-food-in-nyc-dhs-shelter/"
+
+  - id: involuntary_exit_hotel_placement
+    name: Involuntary Exit Defense & Commercial Hotel / Single-Room Placement Path
+    key_rules:
+      - "Anti-Abandonment / Constructive Eviction Record: If congregate dorm conditions are medically or neurologically inaccessible due to an unaccommodated disability (e.g., ASD, Non-24 sleep disorder, PTSD, asthma), put DHS and the operator on written notice immediately that you are NOT voluntarily exiting or abandoning shelter."
+      - "Commercial Hotel / Private Single-Room Path: Under ADA Title II, Section 504, NYCHRL § 8-107, and Butler v. City of New York, residents whose disabilities prevent meaningful access to congregate shelter may demand an immediate Provisional/Temporary Reasonable Accommodation placing them in a DHS-funded commercial hotel room or private single-room unit."
+      - "Parallel Escalation Stack: Pair the written Provisional RA with (1) an expedited written-only NYS OTDA Fair Hearing (accessibility@otda.ny.gov, CC otda.sm.css.bss@otda.ny.gov, Fax 518-473-6735; 18 NYCRR §§ 358-3.2, 358-5.2(b)(1), 358-6.1(a)), (2) non-repayable HRA EAA for SSI recipients (SSL § 303; 18 NYCRR Part 397), (3) elected-official escalation to DHS Intergovernmental Affairs (intergov@dss.nyc.gov), and (4) a written CPLR § 3102(c) / Pegasus Aviation evidence preservation notice locking down CARES logs and CCTV."
+      - "Emergency Judicial Relief: If DHS refuses or stalls past a checkout cliff, emergency TROs framed as meaningful access to existing shelter (Henrietta D. v. Bloomberg) can be filed via SDNY Pro Se Portal (https://sdp.nysd.uscourts.gov/submit-pro-se-files-court, IFP waiver 28 U.S.C. § 1915) or NY Supreme Court (CPLR § 1101 fee waiver + Corp. Counsel TRO notice ServiceECF@law.nyc.gov)."
+    how_to_act:
+      - "DSS Office of Disability Affairs: disabilityaffairs@dss.nyc.gov | Fax 917-639-0442"
+      - "NYS OTDA ADA & Expedited Fair Hearing: accessibility@otda.ny.gov | otda.sm.css.bss@otda.ny.gov | Fax 518-473-6735 | Walk-in: 5 Beaver Street, NY 10004"
+      - "HRA EAA (SSI Non-Repayable Emergency Assistance): constituentaffairs@dss.nyc.gov"
+      - "NYC Public Advocate Intake: gethelp@advocate.nyc.gov | https://advocate.nyc.gov/intake"
+      - "SDNY Pro Se Filing Portal: https://sdp.nysd.uscourts.gov/submit-pro-se-files-court"
+    source: "https://www.nyc.gov/site/dhs/about/applicants-and-clients-with-disabilities.page"
+
+reporting_ladder:
+  tier_1_onsite:
+    - "Report in writing to Caseworker (log date, time, response)."
+    - "Escalate in writing to Shelter Director using the Constituent Grievance Form (attach photo evidence and staff names/titles)."
+  tier_2_dhs_dss:
+    - name: "NYC 311 (24/7)"
+      contact: "Dial 311 (request transfer to DHS Office of the Ombudsman for bad conditions, staff mistreatment, or medical concerns)."
+      source: "https://portal.311.nyc.gov/article/?kanumber=KA-01566"
+    - name: "DHS Office of the Ombudsman"
+      contact: "Phone: 800-994-6494 (Mon-Fri 9 AM - 5 PM) | Email: ombudsman@dss.nyc.gov / ombudsman@dhs.nyc.gov | Walk-in: 109 East 16th Street, 8th Floor, New York, NY 10003 (Mon-Fri 9 AM - 4 PM)"
+      source: "https://www.nyc.gov/site/dhs/shelter/ombudsman/ombudsman.page"
+    - name: "DSS Office of Disability Affairs"
+      contact: "Email: disabilityaffairs@dss.nyc.gov | Fax: 917-639-0442 | 150 Greenwich Street, 42nd Floor, New York, NY 10007"
+      source: "https://www.nyc.gov/site/dhs/about/contact.page"
+    - name: "DHS Office of Diversity and Equal Opportunity Affairs"
+      contact: "Phone: 212-361-8003 | 33 Beaver Street, 17th Floor, New York, NY 10004"
+      source: "https://www.nyc.gov/site/dhs/about/contact.page"
+    - name: "DHS Main / Office of the Commissioner"
+      contact: "Phone: 212-361-7963 | 33 Beaver Street, 17th Floor, New York, NY 10004"
+      source: "https://www.nyc.gov/site/dhs/about/contact.page"
+  tier_3_external:
+    - name: "The Legal Aid Society"
+      contact: "Citywide: 212-577-3300 | Manhattan: 212-426-3000 | Brooklyn: 718-722-3100 | Bronx: 718-991-4600 | Queens: 718-286-2450"
+      source: "https://legalaidnyc.org/get-help/housing-problems/"
+
+late_dec_2026_updates:
+  butler_single_room_to_hotel_transfer:
+    summary: "Current multi-bed DHS congregate shelter residents who win a Form DHS-13 Single-Room RA keep CARES shelter status and CityFHEPS processing at $0.00 cost. Because brick-and-mortar shelters hold few single rooms, approved single-room RAs are frequently fulfilled in DHS commercial-hotel shelter inventory (private room, door, bathroom; still subject to DHS staff/pass rules)."
+    clinician_letter_4_elements:
+      - "Qualifying diagnosis/disability with ICD-10 code"
+      - "Concrete medical detriment / clinical decompensation in multi-bed quarters (never just 'would benefit')"
+      - "Explicit full ADL independence confirmation (prevents DHS-PB-2018-009 nursing-home exclusion)"
+      - "Ongoing/non-expiring duration (Butler withdrawal protections bar arbitrary short-term expiration dates) + 48-hour Provisional RA under DHS PB-2020-012"
+    submission_channels: "Demand DHS-13b receipt (RA.xxxxxx) on site and email simultaneously to disabilityaffairs@dss.nyc.gov, ombudsman@dss.nyc.gov, info@cfthomeless.org, and CC ButlerCase@legal-aid.org."
+    non_mootness_rule: "18 NYCRR § 352.35(c)(4) — temporary survival lodging outside shelter does not moot an active Fair Hearing or RA appeal when permanent housing has not been provided."
+  cityfheps_gross_eps_and_lease_traps:
+    dss8r_utility_deduction: "Standard CityFHEPS Form DSS-8r caps are gross (all utilities included). For tenant-paid all-electric apartments, HRA deducts an electric utility allowance (~$167–$305/mo on 2BR). Exception requests must state gross authority (contract rent + DSS-8r allowance); side top-ups are prohibited."
+    lease_term_rule: "Always sign a plain 12-month gross lease — reject 14-month 'net-effective' free-month concession leases that inflate face rent and delay federal voucher portability."
+  wholeyounyc_1115_hrsn_updates:
+    core_contact_rule: "Medicaid Health Home CMAs typically require 1x/month core contact (accommodatable via live captions/RTT/typed chat instead of voice calls). Verify HHSA vs. OPWDD CCO/HH routing for residents with Autism plus a separate qualifying chronic condition."
+    intake: "GetInfoWholeYouNYCSCN@healthsolutions.org (CC SupportWholeYouNYCSCN@healthsolutions.org)"
+  benefits_2027_and_foil_fee_rule:
+    ny_ssi_ssp_2027: "$1,116/mo NY living-alone effective Jan. 1, 2027 ($1,029 Federal FBR + $87 NYS SSP). Keep pre-deposit checking <= $850 on Dec. 30 to absorb Dec. 31 interest below the $2,000 resource cap."
+    heap_2027: "NYS Emergency & Regular HEAP opens Jan. 4, 2027 (<$2,500 resource cap); >$20 grant unlocks $1,100 NYC HCSUA -> up to $306/mo max SNAP."
+    ny_foil_electronic_fee_rule: "NY FOIL has NO low-income/SSI fee waiver (COOG AO f8968; Whitehead v. Morgenthau). Omit SSI disclosures and cite NY POL § 87(1)(c): electronic extraction <2 hours = $0.00, advance notice before >$10.00."

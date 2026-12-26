@@ -1,0 +1,53 @@
+name: Weekly Link & Rule Freshness Check
+
+on:
+  schedule:
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check review_by dates and official URLs
+        run: |
+          python3 - << 'EOF'
+          import datetime, pathlib, re, sys, urllib.request
+
+          today = datetime.date.today()
+          urls = set()
+          stale = []
+
+          for p in pathlib.Path("rules").glob("*.yaml"):
+              txt = p.read_text(encoding="utf-8")
+              for m in re.finditer(r'review_by:\s*"(\d{4}-\d{2}-\d{2})"', txt):
+                  d = datetime.date.fromisoformat(m.group(1))
+                  if d < today:
+                      stale.append((str(p), m.group(1)))
+              for m in re.finditer(r'https://[^\s"'\)]+', txt):
+                  urls.add(m.group(0))
+
+          if stale:
+              print("STALE RULEBOOKS:", stale)
+              sys.exit(1)
+
+          bad = []
+          for u in sorted(urls):
+              try:
+                  req = urllib.request.Request(u, headers={"User-Agent": "nyc-shelter-rights-kit-linkcheck/1.0"})
+                  with urllib.request.urlopen(req, timeout=15) as r:
+                      if r.status >= 400:
+                          bad.append((u, r.status))
+              except Exception as e:
+                  bad.append((u, str(e)))
+
+          print(f"Checked {len(urls)} URLs. Failures: {len(bad)}")
+          for item in bad:
+              print("  FAIL:", item)
+          if bad:
+              sys.exit(1)
+          EOF

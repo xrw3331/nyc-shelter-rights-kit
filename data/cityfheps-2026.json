@@ -1,0 +1,120 @@
+{
+  "source": "NYC HRA/DSS Form DSS-8r (E) rev. 10/14/2026",
+  "source_url": "https://www.nyc.gov/assets/hra/downloads/pdf/cityfheps-documents/DSS-8r-(E).pdf",
+  "effective_date": "2026-04-01",
+  "jurisdiction": "Five NYC Boroughs (Statewide moves use HRA county schedule)",
+  "payment_standards": {
+    "room": {
+      "label": "Rented Room (1-2 adults)",
+      "max_rent": 1100,
+      "utilities_must_be_included": true
+    },
+    "sro": {
+      "label": "SRO (1 person)",
+      "max_rent": 1953,
+      "utilities_must_be_included": false
+    },
+    "studio": {
+      "label": "Studio / 0BR (1 person)",
+      "max_rent": 2604,
+      "utilities_must_be_included": false
+    },
+    "1br": {
+      "label": "1 Bedroom (1-2 people)",
+      "max_rent": 2734,
+      "utilities_must_be_included": false
+    },
+    "2br": {
+      "label": "2 Bedroom (3-4 people)",
+      "max_rent": 2997,
+      "utilities_must_be_included": false
+    },
+    "3br": {
+      "label": "3 Bedroom",
+      "max_rent": 3753,
+      "utilities_must_be_included": false
+    }
+  },
+  "utility_deductions": {
+    "cooking_gas": {
+      "studio": 29,
+      "1br": 33,
+      "2br": 39,
+      "3br": 45,
+      "sro": 29
+    },
+    "electric_no_stove": {
+      "studio": 96,
+      "1br": 108,
+      "2br": 142,
+      "3br": 176,
+      "sro": 96
+    },
+    "electric_with_stove": {
+      "studio": 111,
+      "1br": 126,
+      "2br": 167,
+      "3br": 209,
+      "sro": 111
+    },
+    "gas_heat": {
+      "studio": 73,
+      "1br": 86,
+      "2br": 100,
+      "3br": 110,
+      "sro": 73
+    },
+    "gas_hw": {
+      "studio": 22,
+      "1br": 26,
+      "2br": 38,
+      "3br": 49,
+      "sro": 22
+    },
+    "oil_heat": {
+      "studio": 91,
+      "1br": 107,
+      "2br": 122,
+      "3br": 138,
+      "sro": 91
+    },
+    "oil_hw": {
+      "studio": 28,
+      "1br": 32,
+      "2br": 47,
+      "3br": 61,
+      "sro": 28
+    },
+    "elec_heat": {
+      "studio": 52,
+      "1br": 62,
+      "2br": 82,
+      "3br": 103,
+      "sro": 52
+    },
+    "elec_hw": {
+      "studio": 37,
+      "1br": 44,
+      "2br": 56,
+      "3br": 68,
+      "sro": 37
+    },
+    "heat_pump": {
+      "studio": 31,
+      "1br": 37,
+      "2br": 40,
+      "3br": 47,
+      "sro": 31
+    }
+  },
+  "supplements": {
+    "security_voucher": "Up to 1 month rent (Form W-147N; replaces cash deposit)",
+    "unit_hold_incentive": "Up to 1 month rent (Form HRA-145; subject to HRA approval / pending discontinuance rulemaking)",
+    "special_supplemental_fund": "Up to $3,000 per tenancy by claim for qualifying repairs or unpaid rent",
+    "hra_broker_fee": "Up to 15% of annual rent on HRA forms where applicable (note: FARE Act bans tenant-paid landlord broker fees)",
+    "landlord_signing_bonus": {
+      "status": "EXPIRED",
+      "expired_date": "2024-06-30"
+    }
+  }
+}

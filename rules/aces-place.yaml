@@ -1,0 +1,27 @@
+id: aces-place
+title: Ace's Place Specific Overlay (NYC DHS TGNC Shelter)
+extends: nyc-dhs-lgbtqi
+last_verified: "2026-12-25"
+review_by: "2027-06-25"
+
+facility_profile:
+  name: "Ace's Place"
+  operator: "Destination Tomorrow"
+  capacity: "150 beds specifically set aside for transgender and gender non-conforming (TGNC) adults"
+  opened: "2025 (first city-funded TGNC shelter in the U.S., established in part under the Lopez v. NYC DHS settlement)"
+  placement_pathway: "Placements are made through NYC Department of Homeless Services (DHS) intake/transfer under DHS-PB-2023-010."
+
+contracted_onsite_services:
+  - "Case management"
+  - "Individual and group counseling"
+  - "Permanency planning and housing placement assistance (including CityFHEPS navigation)"
+  - "Referrals to medical and mental health services"
+  - "Support groups"
+  - "Independent living, life skills, and financial literacy workshops"
+  - "Assistance securing employment and academic support"
+
+site_specific_enforcement_triggers:
+  - "If any contracted on-site service above (especially housing/CityFHEPS paperwork, case management, or medical/mental health referrals) is delayed or withheld, submit a written request to your Case Manager + Site Director with a 5-business-day follow-up window, then copy DHS Ombudsman (ombudsman@dss.nyc.gov / 800-994-6494)."
+  - "Dual-Track Escalation Rule: Because Ace's Place is operated by a contracted nonprofit (Destination Tomorrow) under DHS oversight, ALWAYS run provider escalation (Case Manager -> Site Director -> Destination Tomorrow leadership) IN PARALLEL with DHS Ombudsman whenever safety, discrimination, retaliation, or chronic service denial occurs."
+  - "Fraud / Misuse Trigger: If staff falsify case notes/attendance/bed counts, divert food/supplies/vouchers, solicit illegal payments/kickbacks, or cover up misconduct, bypass internal provider channels and report directly to NYC DOI, NYS Attorney General Charities Bureau, and NYS Comptroller."
+  - "If Ace's Place itself is unsafe or cannot meet a disability/medical need, invoke your right under Lopez v. NYC DHS and DHS-PB-2023-010 to request a documented safety transfer or formal disability accommodation (copying disabilityaffairs@dss.nyc.gov)."

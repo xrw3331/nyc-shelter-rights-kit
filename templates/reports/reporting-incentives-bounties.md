@@ -1,0 +1,41 @@
+# REPORTING INCENTIVES, WHISTLEBLOWER BOUNTIES & STATUTORY DAMAGES (NYC SHELTERS, DSS, HRA & CITY AIR)
+
+> Verified December 11, 2026. Covers both **shelter residents** and **shelter staff/whistleblowers**. For informational purposes only—not legal advice. **CRITICAL WARNING:** Read the Public-Disclosure Bar & First-to-File Bar warnings at the bottom *before* posting billing fraud allegations publicly or going to the media.
+
+## 1. Financial Bounties & Qui Tam Awards (Contractors & Fraud)
+
+| Mechanism | Who Can Be Targeted | Financial Incentive (2026 Verified) | Fee-Shifting / Costs | Primary Authority |
+| :--- | :--- | :--- | :--- | :--- |
+| **Federal False Claims Act (Qui Tam)** | Nonprofit/private shelter contractors **and** municipalities (*Cook County v. Chandler*, 538 U.S. 119); States exempt | **15%–25%** (DOJ intervenes) or **25%–30%** (DOJ declines) of **3× damages** + **\$14,308–\$28,619 per false claim** | Defendant pays relator's reasonable attorney's fees & costs | `31 U.S.C. §§ 3729–3733`; [28 CFR § 85.5](https://www.ecfr.gov/current/title-28/chapter-I/part-85/section-85.5) |
+| **NYS False Claims Act (Qui Tam)** | Private/nonprofit contractors receiving City/State funds (**NYC/NYS agencies statutorily exempt**, `§ 188(6)`) | **15%–25%** (AG/City intervenes) or **25%–30%** (declines) of **3× damages** + **\$14,308–\$28,619 per false claim** | Defendant pays relator's reasonable attorney's fees & costs | `NY State Finance Law §§ 187–194` ([NYS AG PDF](https://ag.ny.gov/sites/default/files/2022-08/nyfca.pdf)) |
+| **NYC False Claims Act** | Private/nonprofit contractors (`>=$25k` cumulative; **City/State/Fed exempt**, `§ 7-804(d)(5)`) | **15%–25%** (City sues) or **25%–30%** (designated special counsel) of **3× damages** + **\$5,000–\$15,000/claim** | Defendant pays fees, costs, & DOI investigation costs | `NYC Admin Code §§ 7-801 to 7-810` ([NYC Law Dept PDF](https://www.nyc.gov/assets/law/downloads/pdf/NYC_False_Claims_Act.pdf)) |
+| **DOJ WHIP (Announced Oct. 20, 2026)** | Criminal fraud in **HUD, HHS, USDA (SNAP), or Medicaid** programs | **\$10,000–\$30,000** discretionary up-front award upon criminal charges (stacks with FCA) | Administrative tip portal (`america.gov/fraud`) | [DOJ Press Release 26-1231](https://www.justice.gov/opa/pr/justice-department-announces-innovative-whistleblower-rewards-program-combat-fraud) |
+| **IRS Whistleblower Program (`Form 211`)** | 501(c)(3) shelter nonprofits & insiders (tax fraud, kickbacks, `IRC § 4958` excess benefits) | **15%–30%** mandatory if collected proceeds `>$2M` (`§ 7623(b)`); up to **15%** discretionary (`§ 7623(a)`) | Administrative [IRS Form 211](https://wo.for.irs.gov/s/form211) | `26 U.S.C. § 7623`; [IRS Pub. 5251](https://www.irs.gov/pub/irs-pdf/p5251.pdf) |
+| **NYC Citizens Air Complaint Program** | Commercial trucks & buses (15+ passengers) idling `>3 min` (or `>1 min` near K–12 school/NYC Park) | **25% cash bounty** if DEP prosecutes (**50%** if citizen self-prosecutes at OATH) on **\$350–\$2,000** fines | [DEP Air Complaint Portal](https://nycidling.azurewebsites.net/) (submit within 90 days; video `>=3m04s` or `>=1m04s`) | `NYC Admin Code §§ 24-163, 24-182` ([DEP Program Page](https://www.nyc.gov/site/dep/environment/idling-citizens-air-complaint-program.page)) |
+
+- **Implied False Certification (*Universal Health Services v. Escobar*, 579 U.S. 176):** A shelter contractor billing HUD CoC/ESG/CDBG, Medicaid, SNAP, TANF, or NYC per-diem funds while knowingly omitting material noncompliance with mandated staffing, case management, ADA/habitable shelter rules, or falsifying CARES/RAMS logs can trigger treble damages + per-invoice penalties.
+- **Hotline Reality Check:** Standard tip hotlines (**NYC DOI**, **NYC Comptroller**, **HUD OIG**, **NYS OMIG**) do **NOT** pay direct cash tipster bounties. Cash awards require a sealed *qui tam* filing, IRS Form 211, DOJ WHIP criminal-fraud tip, or NYC DEP Citizens Air Complaint.
+
+## 2. Civil Rights & Fair Housing Damages + Fee-Shifting (Why Contingency Lawyers Take Cases)
+
+- **NYC Human Rights Law (`NYC Admin Code §§ 8-502, 8-120, 8-126`):** Covers both NYC DHS and nonprofit shelter contractors (`§ 8-107(5)` housing accommodations explicitly include shelters). Court suits (`§ 8-502`, 3-year SOL) authorize **uncapped compensatory & emotional-distress damages**, **uncapped punitive damages** (against nonprofit contractors and individual-capacity officials; NYC itself is immune from NYCHRL punitive damages under *Krohn v. NYPD*, 2 N.Y.3d 329), and **one-way prevailing-plaintiff attorney's fees & expert fees** (`§ 8-502(g)`). CCHR can award uncapped compensatory damages to complainants plus up to **\$125,000 / \$250,000** civil penalties paid to the City.
+- **Federal Fair Housing Act (`42 U.S.C. § 3613`):** Authorizes **uncapped compensatory damages**, **uncapped punitive damages**, injunctive relief, and attorney's fees (`§ 3613(c)(2)`). Under Second Circuit precedent (*Gilead Community Services v. Town of Cromwell*, 112 F.4th 93 (2d Cir. 2024)), the FHA **does permit punitive damages against municipalities**.
+- **ADA Title II / Section 504 (`42 U.S.C. § 12205`, `29 U.S.C. § 794a`):** Injunctive relief, out-of-pocket compensatory damages (for deliberate indifference), and prevailing-party attorney's fees. Because *Barnes v. Gorman* bars punitive damages and *Cummings v. Premier Rehab Keller* bars emotional-distress damages under Section 504, pairing federal claims with **NYCHRL/NYSHRL/FHA** preserves full damages.
+- **Election-of-Remedies Rule (`NY Exec Law § 297(9)` / `NYC Admin Code § 8-502`):** Filing a *formal verified complaint* at **NYS DHR** or **NYC CCHR** bars a later court lawsuit on those NYSHRL/NYCHRL claims. By contrast, filing with **DOJ Civil Rights**, **HHS OCR**, **NYS OAG Civil Rights Bureau (`civil.rights@ag.ny.gov`)**, **NYS OAG Health Care Bureau**, or CCHR's unverified online tip form is **100% election-safe**.
+
+## 3. Shelter Staff Whistleblower Protections & Double Back Pay
+
+- **Federal / NYS / NYC FCA Retaliation (`31 U.S.C. § 3730(h)`, `NY State Finance Law § 191`, `NYC Admin Code § 7-805` & `§ 12-113`):** Protects shelter employees and contractors (covering City contracts `>$100,000`) who report fraud, corruption, or false claims to DOI, Comptroller, City Council, Public Advocate, or prosecutors. Remedies: **2× back pay plus interest**, reinstatement with full seniority, special damages, and attorney's fees.
+- **NY Private-Sector Whistleblower Law (`NY Labor Law § 740`, 2-year SOL, jury trial):** Protects employees/contractors who disclose or object to any reasonably believed violation of law/regulation or substantial danger to public health/safety. Remedies: reinstatement or **front pay**, lost wages/benefits, attorney's fees, civil penalty up to **\$10,000**, and **punitive damages** for willful/malicious retaliation.
+
+## 4. Direct Operational Leverage for Residents
+
+- **OTDA Aid Continuing (`18 NYCRR § 358-3.6`):** Filing an OTDA Fair Hearing before an adverse notice's effective date freezes shelter placement and benefits until an ALJ rules.
+- **Comptroller PASSPort Vendor-Responsibility Holds (`NYC Charter §§ 328, 93`):** Substantiated fraud, safety, or ADA non-compliance creates PASSPort flags that can block contract registration/renewals (`contract@comptroller.nyc.gov`, `audit@comptroller.nyc.gov`).
+- **Admissible Litigation Record:** Timestamped 311/HPD/DOB/DOHMH/OTDA reports establish **actual notice** and **deliberate indifference** for contingency civil-rights counsel.
+
+## 5. Mandatory Warnings (Public-Disclosure & First-to-File Bars)
+
+- **Public-Disclosure Bar (`31 U.S.C. § 3730(e)(4)`, `NY State Finance Law § 190(9)(b)`, `NYC Admin Code § 7-804(d)(3)`):** Publishing billing-fraud allegations online, contacting reporters, or triggering a public audit *before* filing a sealed *qui tam* complaint can **permanently forfeit** an FCA award unless you qualify as an "original source." Consult a *qui tam* attorney *before* public disclosure.
+- **First-to-File Bar (`31 U.S.C. § 3730(b)(5)`):** Only the first relator to file under seal on a given fraud scheme can recover.
+- **No False or Frivolous Claims:** Knowingly submitting false reports carries criminal penalties; frivolous FCA suits risk fee-shifting against the filer (`31 U.S.C. § 3730(d)(4)`).

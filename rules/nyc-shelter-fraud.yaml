@@ -1,0 +1,53 @@
+id: nyc-shelter-fraud
+title: NYC Shelter Contractor Fraud, Waste, Abuse & Corruption Reporting
+jurisdiction: New York City & New York State
+last_verified: "2026-12-25"
+review_by: "2027-06-25"
+
+why_independent_watchdogs:
+  - "City-funded shelters are operated by contracted nonprofits under DHS contracts. Reporting suspected fraud, theft, or falsified records ONLY to the shelter operator risks cover-up or retaliation."
+  - "Independent Inspectors General and prosecutors have subpoena, audit, and contract-clawback authority over BOTH City agencies AND private nonprofits doing business with or receiving funds from NYC/NYS."
+
+reportable_fraud_patterns:
+  - "Ghost services or falsified records: billing the City for case management, counseling, workshops, or security shifts that never occurred, or forging resident signatures/CARES notes."
+  - "Diversion/theft of public resources: staff stealing or reselling client meals, MetroCards/OMNY cards, hygiene supplies, clothing, or donated goods."
+  - "Kickbacks, bribery, or illegal fees: demanding money, favors, or kickbacks for beds, single rooms, transfers, CityFHEPS paperwork, or broker/landlord steerage."
+  - "Phantom beds / occupancy padding: keeping departed residents on the active roster to collect per-diem bed payments."
+  - "Nonprofit self-dealing or misuse of charitable/contract funds: diverting 501(c)(3) or DHS contract funds to insiders, shell vendors, or unauthorized expenses."
+  - "Cover-ups & retaliation: threatening, transferring, or writing up residents or staff to silence reports of misconduct."
+
+independent_fraud_channels:
+  - id: nyc_doi
+    name: "NYC Department of Investigation (DOI) — City Inspector General"
+    scope: "Primary independent investigator for fraud, waste, corruption, and criminal misconduct involving ANY NYC agency (DHS/HRA) OR any nonprofit/vendor doing business with or receiving City funds."
+    confidentiality: "Investigated independently of DHS and the shelter operator; tips can be submitted confidentially/anonymously."
+    online_portal: "https://www.nyc.gov/site/doi/contact/online-complaint-form.page"
+    info_url: "https://www.nyc.gov/site/doi/report/report-corruption.page"
+    phone: "212-825-5959 or 212-825-5900 (212-3-NYC-DOI)"
+    fax: "212-825-2504"
+    mail: "NYC Department of Investigation, Attention: Inspector General for DHS (or Complaint Bureau), 180 Maiden Lane, 16th Floor, New York, NY 10038"
+
+  - id: nys_oag
+    name: "Office of the New York State Attorney General (OAG) — Charities Bureau & Public Corruption"
+    scope: "Oversees 501(c)(3) nonprofits (misuse of charitable/contract funds, irregular management, self-dealing) AND public corruption / fraud against the government. Includes an encrypted whistleblower portal."
+    charities_portal: "https://ag.ny.gov/file-complaint/charities-and-fundraising"
+    general_and_whistleblower_portal: "https://ag.ny.gov/file-complaint"
+    phone: "OAG Help Line: 1-800-771-7755 | Charities Bureau: 212-416-8401"
+    mail: "Office of the New York State Attorney General, The Capitol, Albany, NY 12224-0341"
+
+  - id: nys_comptroller
+    name: "Office of the New York State Comptroller (OSC) — Fighting Public Corruption"
+    scope: "Investigates fraud involving taxpayer money and vendors/contractors doing business with State and local governments. Complaints are confidential."
+    online_portal: "https://www.osc.ny.gov/investigations"
+    phone: "1-888-672-4555 (Mon-Fri 9:00 AM - 5:00 PM)"
+
+  - id: nyc_comptroller
+    name: "NYC Comptroller — Community Action Center"
+    scope: "City contract oversight and public-service complaints."
+    phone: "212-669-3916 (Mon-Fri 9:00 AM - 5:00 PM)"
+    info_url: "https://portal.311.nyc.gov/article/?kanumber=KA-01148"
+
+audit_evidence_tips:
+  - "Do NOT confront suspected staff or warn them you are reporting."
+  - "Write down exact dates, times, locations, staff names/titles, and what you directly saw vs. what other residents reported (label secondhand info clearly as leads for investigators to interview)."
+  - "Point investigators to exact auditable records they can subpoena: CARES case-note timestamps, resident sign-in/workshop sheets, meal/supply delivery invoices, bed rosters, and hallway/lobby CCTV."
