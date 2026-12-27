@@ -38,7 +38,7 @@ def build_precomputed_db() -> dict:
         "schema_version": "1.0.0",
         "kit_name": "nyc-shelter-rights-kit",
         "jurisdiction": "New York City & New York State",
-        "last_verified": "2026-12-25",
+        "last_verified": "2026-12-27",
         "review_by": "2027-06-25",
         "purpose": "Precomputed structured database for stronger/research AI models covering Ace's Place, NYC LGBTQI+/TGNC DHS shelters, general NYC DHS/HRA benefits, and independent shelter-contractor fraud reporting.",
         "facilities": [
@@ -210,6 +210,8 @@ def build_precomputed_db() -> dict:
             {"scenario": "Whistleblower / reporting incentives & cash bounties (contractor fraud, nonprofit self-dealing, commercial idling)", "hook": "Federal FCA (31 U.S.C. §§ 3729-3733), NYS FCA (§§ 187-194), NYC FCA (§§ 7-801 to 7-810), DOJ WHIP ($10k-$30k), IRS Form 211 (26 U.S.C. § 7623), NYC Citizens Air Complaint Program (25%-50% idling bounty)", "channels": ["Qui tam counsel BEFORE public disclosure (31 U.S.C. § 3730(e)(4))", "DOJ WHIP (america.gov/fraud)", "IRS Form 211", "NYC DEP Idling Portal (nycidling.azurewebsites.net)"], "evidence": "Original firsthand billing/invoice/staffing records or timestamped >=3m04s (>=1m04s school/park) idling video"},
             {"scenario": "Shelter assault reduction, resident safety & sudden-death prevention (overdose, cardiac arrest, violence)", "hook": "18 NYCRR §§ 491.3, 491.12(c)(8)/(14), 491.15(b), 491.16; NY PHL §§ 3000-b (AED), 3309 (naloxone); Penal Law § 220.78 (Good Samaritan)", "channels": ["Site Director & DHS Ombudsman (written safety transfer / incident counter-statement)", "OTDA Shelter Oversight (3-day serious-incident rule)", "FDNY / 911 / Brave Button & naloxone/AED demand"], "evidence": "Written safety-transfer request, resident incident counter-statement, CCTV preservation notice, log of missing AED/naloxone or broken lighting/locks"},
             {"scenario": "Shelter & citywide healthspan degradation (mold, leaks, pests, PM2.5, extreme heat, EO 8 nutrition, ambulance/lead/noise gaps)", "hook": "18 NYCRR §§ 491.18, 491.26 ($1,000/day OTDA penalties), 491.17(g) (medical diets); EO 8 Food Standards; Local Law 55; Local Law 23 of 2026 (Cool Homes <=78F); Local Law 31 (XRF lead); Local Law 154", "channels": ["311 / HPD / DHS Repair Scorecard", "OTDA Shelter Oversight", "NYC DOHMH (nycfoodstandards@health.nyc.gov)", "SNAP RMP (OTDA 25DC012)"], "evidence": "Timestamped photos of leaks/mold/pests/broken smoke or CO detectors, temperature/PM2.5 logs, medical diet letter, violation numbers"},
+            {"scenario": "Posted menu vs. served meal divergence / missing EO 8 contracted meals or nutrition", "hook": "NYC EO 8 Food Standards; 18 NYCRR §§ 491.17, 491.26; NY SFL §§ 187-194 (confidential pre-disclosure qui tam!)", "channels": ["Site Director + DHS Ombudsman (written meal-parity & menu-deviation log)", "NYC DOHMH (nycfoodstandards@health.nyc.gov)", "NYC DOI or retained qui tam counsel BEFORE public disclosure if systemic billing fraud"], "evidence": "Timestamped posted menu + served-tray photo (NO resident faces), delivery slip check, missing medical/religious diet log"},
+            {"scenario": "Peer-to-peer bullying / harassment in congregate shelter or group house (Francis II bypass)", "hook": "FHA § 3604(f)(3)(B) & NYCHRL § 8-107(15) (direct single-room RA denial); 42 CFR § 441.301(c)(4)(vi)(B); 18 NYCRR §§ 491.10, 491.15; Barnes v. Felix (605 U.S. 73)", "channels": ["Written Single-Room RA & Separation Demand (disabilityaffairs@dss.nyc.gov)", "DHS Ombudsman + OTDA Fair Hearing", "Direct court action — WARNING: avoid NYC CCHR/NYSDHR election-of-remedies trap (NY Exec. Law § 297(9) / NYC Admin. Code § 8-502(a))!"], "evidence": "Dated peer-incident log, written single-room RA request, T-60m antecedent video hold, clinician disability nexus letter"},
             {"scenario": "Collective / multi-person public pressure to force systemic shelter & citywide health reforms", "hook": "NYC Charter § 1043(g) (60-day rulemaking petition), SAPA § 202, Medicaid 1115 comments, OAG Exec Law § 63(12), CCHR § 8-402, Comptroller Charter §§ 93 & 328, Community Board Charter § 204(f)", "channels": ["NYC Council written testimony (council.nyc.gov/testify / testimony@council.nyc.gov)", "NYC Rules (rules.cityofnewyork.us)", "Independent pattern-or-practice filings (DOJ, HHS OCR, OAG, CCHR, Comptroller)", "PBNYC / Community Board 90-day budget window"], "evidence": "Independent firsthand resident/public filings (never copy-pasted form letters), Open Data 311 logs, audit/MMR citations"}
         ]
     }
@@ -244,6 +246,7 @@ def main() -> None:
                 "templates/demands/single-room-quiet-and-food-ra.md",
                 "templates/demands/butler-single-room-hotel-transfer-and-clinician-letter.md",
                 "templates/demands/anti-baiting-staff-liability-and-60min-cctv-hold.md",
+                "templates/demands/menu-vs-served-meal-and-peer-bullying-single-room-ra.md",
                 "templates/demands/involuntary-exit-hotel-placement.md",
                 "templates/demands/shelter-safety-sudden-death.md",
                 "templates/demands/healthspan-degradation-habitability.md",
@@ -273,6 +276,7 @@ def main() -> None:
                 "templates/demands/single-room-quiet-and-food-ra.md",
                 "templates/demands/butler-single-room-hotel-transfer-and-clinician-letter.md",
                 "templates/demands/anti-baiting-staff-liability-and-60min-cctv-hold.md",
+                "templates/demands/menu-vs-served-meal-and-peer-bullying-single-room-ra.md",
                 "templates/demands/involuntary-exit-hotel-placement.md",
                 "templates/demands/shelter-safety-sudden-death.md",
                 "templates/demands/healthspan-degradation-habitability.md",
@@ -301,6 +305,7 @@ def main() -> None:
                 "templates/demands/single-room-quiet-and-food-ra.md",
                 "templates/demands/butler-single-room-hotel-transfer-and-clinician-letter.md",
                 "templates/demands/anti-baiting-staff-liability-and-60min-cctv-hold.md",
+                "templates/demands/menu-vs-served-meal-and-peer-bullying-single-room-ra.md",
                 "templates/demands/involuntary-exit-hotel-placement.md",
                 "templates/demands/shelter-safety-sudden-death.md",
                 "templates/demands/healthspan-degradation-habitability.md",
@@ -330,6 +335,7 @@ def main() -> None:
                 "templates/reports/menacing-resident-safety.md",
                 "templates/reports/notice-of-claim-90day.md",
                 "templates/demands/collective-public-pressure.md",
+                "templates/demands/menu-vs-served-meal-and-peer-bullying-single-room-ra.md",
                 "prompts/intake-form.md",
             ],
         ),
@@ -368,7 +374,7 @@ def main() -> None:
         "WHY-THIS-WORKS.md",
     ]
     sitemap_entries = "\n".join(
-        f"  <url><loc>{base}{u}</loc><lastmod>2026-12-25</lastmod></url>" for u in urls
+        f"  <url><loc>{base}{u}</loc><lastmod>2026-12-27</lastmod></url>" for u in urls
     )
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'

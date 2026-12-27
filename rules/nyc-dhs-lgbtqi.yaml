@@ -37,9 +37,9 @@ additional_escalation:
   - name: "DHS Office of Legal Affairs & CCR Settlement Survey"
     contact: "Seek review by DHS Office of Legal Affairs if dissatisfied with an anti-TGNC harassment, discrimination, or retaliation investigation; report patterns to CCR at dhssurvey@ccrjustice.org."
     source: "https://ccrjustice.org/know-your-rights-tgnc-people-nyc-shelter-system-lopez-v-nyc-dhs-settlement"
-  - name: "NYC Commission on Human Rights (CCHR)"
-    contact: "Call 311 and ask for the NYC Commission on Human Rights (or visit nyc.gov/humanrights) to report gender identity, gender expression, sexual orientation, or disability discrimination in shelters or healthcare."
-    note: "Violation of NYC Human Rights Law (NYCHRL) is independently actionable even if DHS claims internal compliance."
+  - name: "NYC Commission on Human Rights (CCHR — Election-of-Remedies Caution)"
+    contact: "Call 311 and ask for the NYC Commission on Human Rights (or visit nyc.gov/humanrights) ONLY after consulting Legal Aid or private counsel."
+    note: "CAUTION: Under NYCHRL §§ 8-109(f), 8-502(a) and NY Exec. Law § 297(9), filing a verified CCHR/NYSDHR complaint generally waives the right to bring the same Human Rights Law claims in court (incl. § 8-502(g) court fee-shifting). Violation of NYCHRL is independently actionable in state/federal court without filing at CCHR."
 
 facility_public_foil_identifiers:
   aces_place: "37-06 36th Street, Long Island City, NY 11101 | BIN 4004568 | DHS Site QH20 | E-PIN 07122P0012040 ($62.71M)"

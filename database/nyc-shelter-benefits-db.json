@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "kit_name": "nyc-shelter-rights-kit",
   "jurisdiction": "New York City & New York State",
-  "last_verified": "2026-12-25",
+  "last_verified": "2026-12-27",
   "review_by": "2027-06-25",
   "purpose": "Precomputed structured database for stronger/research AI models covering Ace's Place, NYC LGBTQI+/TGNC DHS shelters, general NYC DHS/HRA benefits, and independent shelter-contractor fraud reporting.",
   "facilities": [
@@ -336,6 +336,26 @@
         "SNAP RMP (OTDA 25DC012)"
       ],
       "evidence": "Timestamped photos of leaks/mold/pests/broken smoke or CO detectors, temperature/PM2.5 logs, medical diet letter, violation numbers"
+    },
+    {
+      "scenario": "Posted menu vs. served meal divergence / missing EO 8 contracted meals or nutrition",
+      "hook": "NYC EO 8 Food Standards; 18 NYCRR §§ 491.17, 491.26; NY SFL §§ 187-194 (confidential pre-disclosure qui tam!)",
+      "channels": [
+        "Site Director + DHS Ombudsman (written meal-parity & menu-deviation log)",
+        "NYC DOHMH (nycfoodstandards@health.nyc.gov)",
+        "NYC DOI or retained qui tam counsel BEFORE public disclosure if systemic billing fraud"
+      ],
+      "evidence": "Timestamped posted menu + served-tray photo (NO resident faces), delivery slip check, missing medical/religious diet log"
+    },
+    {
+      "scenario": "Peer-to-peer bullying / harassment in congregate shelter or group house (Francis II bypass)",
+      "hook": "FHA § 3604(f)(3)(B) & NYCHRL § 8-107(15) (direct single-room RA denial); 42 CFR § 441.301(c)(4)(vi)(B); 18 NYCRR §§ 491.10, 491.15; Barnes v. Felix (605 U.S. 73)",
+      "channels": [
+        "Written Single-Room RA & Separation Demand (disabilityaffairs@dss.nyc.gov)",
+        "DHS Ombudsman + OTDA Fair Hearing",
+        "Direct court action — WARNING: avoid NYC CCHR/NYSDHR election-of-remedies trap (NY Exec. Law § 297(9) / NYC Admin. Code § 8-502(a))!"
+      ],
+      "evidence": "Dated peer-incident log, written single-room RA request, T-60m antecedent video hold, clinician disability nexus letter"
     },
     {
       "scenario": "Collective / multi-person public pressure to force systemic shelter & citywide health reforms",

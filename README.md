@@ -56,3 +56,24 @@ See `DEPLOY-AND-INDEX.md` for the exact checklist:
 - **Covers:** Provocation-to-transfer defense (`18 NYCRR § 491.12`), individual NYS DOS security-guard card revocation (`NY GBL Art. 7-A, §§ 89-g, 89-l`), non-indemnified individual retaliation exposure (`42 U.S.C. § 3617`, `NYC Admin. Code § 8-107(6)–(7)`), and the blank `T-60m` to `T+15m` pre-incident CCTV/food/pass preservation hold under *Barnes v. Felix*, `605 U.S. 73 (2025)`, `FRCP 37(e)`, and `CPLR § 3126`.
 - **Companion Repo (Psych / K-12 / Payday Extortion / Ambient-AI-Scribe Shield):** https://xrw3331.github.io/institutional-autonomy-shield/
 
+## v4.2 Update (Dec. 27, 2026) — Menu-vs-Served-Tray Parity, Anti-Peer-Bullying Single-Room RA, CCHR Guardrail & Global 11-Region Network
+- **New Template:** `templates/demands/menu-vs-served-meal-and-peer-bullying-single-room-ra.md` (included in all 4 compiled packs: `aces-place-full.md`, `nyc-dhs-lgbtqi.md`, `nyc-dhs-general.md`, `nyc-shelter-fraud.md`).
+- **Election-of-Remedies Guardrail:** Updated `rules/nyc-dhs-lgbtqi.yaml`, `prompts/system-guardrails.md`, and `templates/reports/cchr-and-legal-aid-tier3.md` highlighting the permanent court-bar risk under `NY Exec. Law § 297(9)` / `NYC Admin. Code § 8-502(a)` before filing administrative CCHR/NYSDHR charges.
+- **Peer-Harassment Bypass (*Francis II*):** Documents direct `FHA § 3604(f)(3)(B)` / `NYCHRL § 8-107(15)` single-room RA denial, `42 CFR § 441.301(c)(4)(vi)(B)`, and `18 NYCRR §§ 491.10, 491.15` duties.
+
+### Global 11-Region Citizen-Shield Directory (CC0-1.0)
+
+| Region / Hub | Live Offline-Ready Web App | Public Google Doc Guide |
+| :--- | :--- | :--- |
+| **Universal 50-State & Global Hub** | [Institutional Autonomy Shield v2.2](https://xrw3331.github.io/institutional-autonomy-shield/) | [GitHub Source](https://github.com/xrw3331/institutional-autonomy-shield) |
+| **NYC & New York State (`US-NY`)** | [nyc-shelter-rights-kit v4.2](https://xrw3331.github.io/nyc-shelter-rights-kit/) | [NYC Public Guide Doc](https://docs.google.com/document/d/11RgFC3c6n6eGHvLrOtFt5uGN_9n92c6k8PunnwDD3T4/edit) |
+| **Chicago & Illinois (US-IL)** | [chicago-il-shelter-autonomy-kit](https://xrw3331.github.io/chicago-il-shelter-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/1aOMhPvshvsx5Z7eGVnP97cTSHcp52rGSCtZ92zJzsIM/edit) |
+| **California — SF & LA (US-CA)** | [california-shelter-autonomy-kit](https://xrw3331.github.io/california-shelter-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/13ArwHyB38XQgXTOofUtVdvCF-nc7xuLtR7BkFumgbxk/edit) |
+| **Texas (US-TX)** | [texas-shelter-autonomy-kit](https://xrw3331.github.io/texas-shelter-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/1QXpSsuwoUyI5sQqd750ANMcyyokiVBD0GeAoSoCgt0g/edit) |
+| **Seattle, WA & Oregon (US-WA-OR)** | [seattle-wa-shelter-autonomy-kit](https://xrw3331.github.io/seattle-wa-shelter-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/1VFGfC7QDTq0uhqdmn3ccVx2t92fTOfUyOLVcYWuqlgo/edit) |
+| **Colorado (US-CO)** | [colorado-shelter-autonomy-kit](https://xrw3331.github.io/colorado-shelter-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/1w2-532DkdXoGr7jun6EfQAfcO5phhoGILZtZnYUxmgk/edit) |
+| **D.C., Philadelphia & Boston (US-DC-PA-MA)** | [dc-pa-ma-shelter-autonomy-kit](https://xrw3331.github.io/dc-pa-ma-shelter-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/1OYm2yvzDqNWIN_KPWkTy_BfSYhxTJtPQsf9pVw6ttVw/edit) |
+| **European Union & EEA (EU-EEA)** | [eu-eea-autonomy-and-housing-kit](https://xrw3331.github.io/eu-eea-autonomy-and-housing-kit/) | [Public Guide Doc](https://docs.google.com/document/d/1Wk6RAKxgWHsP1bMnUgZBFcPqZ1kF57UPtRqXfOCJvBc/edit) |
+| **United Kingdom (UK)** | [uk-shelter-and-mha-autonomy-kit](https://xrw3331.github.io/uk-shelter-and-mha-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/1nRq7VZrTiojefQ_-tthYKyzOxej7Pn7IN4wpKBJNReE/edit) |
+| **Canada (CA)** | [canada-housing-and-phipa-autonomy-kit](https://xrw3331.github.io/canada-housing-and-phipa-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/103-s7hyfU4rMb01srozznxp74YN9-An0IT-e4xmsn0Y/edit) |
+| **Australia & NZ (AU-NDIS)** | [australia-ndis-and-housing-autonomy-kit](https://xrw3331.github.io/australia-ndis-and-housing-autonomy-kit/) | [Public Guide Doc](https://docs.google.com/document/d/1Fxswl9eh0gnCUOjKENSTpX6wRbPjAF6igeW1qfMg_wU/edit) |
